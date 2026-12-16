@@ -11,35 +11,19 @@ import {
 } from "@/components/ui/card";
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { AnimatedCard } from "@/components/aceternity/AnimatedCard";
-import {
-  Compass,
-  ExternalLink,
-  MapPin,
-  Utensils,
-  Mountain,
-  Camera,
-} from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getDestination } from "@/lib/destinations";
+import { ExternalLink, MapPin } from "lucide-react";
 
-const destinations = [
-  {
-    title: "Kawah Putih Ciwidey",
-    desc: "Danau kawah vulkanik dengan air berwarna putih kehijauan yang memukau di dataran tinggi Bandung Selatan.",
-    tags: ["Wisata Alam", "Bandung", "Fotografi"],
-    icon: Mountain,
-  },
-  {
-    title: "Kuliner Malam Jalan Braga",
-    desc: "Eksplorasi kafe klasik bergaya kolonial hingga jajanan legendaris khas Sunda di jantung kota Bandung.",
-    tags: ["Kuliner", "Heritage", "Hangout"],
-    icon: Utensils,
-  },
-  {
-    title: "Tebing Keraton Dago",
-    desc: "Spot terbaik menikmati panorama lautan kabut pagi hari di atas hamparan hutan Taman Hutan Raya.",
-    tags: ["Sunrise", "Trekking", "Alam"],
-    icon: Camera,
-  },
+const featuredSlugs = [
+  "kawah-putih-ciwidey",
+  "kuliner-malam-jalan-braga",
+  "tebing-keraton-dago",
 ];
+
+const destinations = featuredSlugs
+  .map((slug) => getDestination(slug))
+  .filter((item) => item !== undefined);
 
 export default function HomePage() {
   return (
@@ -47,16 +31,11 @@ export default function HomePage() {
       {/* Efek Spotlight ala Aceternity UI */}
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#10b981" />
 
-      {/* Navbar */}
-      <header className="relative z-10 border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-lg tracking-tight">
-            <Compass className="w-5 h-5 text-emerald-400" />
-            <span>
-              Nusantara<span className="text-emerald-400">.explore</span>
-            </span>
-          </div>
+      <SiteHeader
+        right={
           <Button
+            nativeButton={false}
+            render={<Link href="/peta" />}
             variant="outline"
             size="sm"
             className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
@@ -64,8 +43,8 @@ export default function HomePage() {
             <MapPin className="w-4 h-4 mr-2 text-emerald-400" />
             Peta Destinasi
           </Button>
-        </div>
-      </header>
+        }
+      />
 
       {/* Hero Section */}
       <main className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 py-12 md:py-20 space-y-14 md:space-y-20">
@@ -117,7 +96,7 @@ export default function HomePage() {
             {destinations.map((item, idx) => {
               const IconComponent = item.icon;
               return (
-                <AnimatedCard key={item.title} delay={idx * 0.1}>
+                <AnimatedCard key={item.slug} delay={idx * 0.1}>
                   <Card className="bg-slate-900/70 border-slate-800 text-slate-100 h-full flex flex-col justify-between transition-all duration-300 hover:border-emerald-500/50 hover:shadow-[0_14px_34px_-14px_rgba(16,185,129,0.4)]">
                     <CardHeader>
                       <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-3">
@@ -144,7 +123,7 @@ export default function HomePage() {
                     <CardFooter>
                       <Button
                         nativeButton={false}
-                        render={<Link href="/katalog" />}
+                        render={<Link href={`/katalog/${item.slug}`} />}
                         variant="ghost"
                         size="sm"
                         className="w-full justify-between text-emerald-400 hover:text-emerald-300 hover:bg-slate-800/60"

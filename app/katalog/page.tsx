@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { CatalogList } from "@/components/CatalogList";
-import { Compass } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Katalog Wisata & Kuliner | Nusantara.explore",
@@ -38,28 +39,31 @@ export default function KatalogPage({
     <div className="min-h-screen bg-slate-950 text-slate-50 relative overflow-hidden selection:bg-emerald-500/30">
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#10b981" />
 
-      <header className="relative z-10 border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link
-            href="/"
-            className="flex items-center gap-2 font-bold text-lg tracking-tight hover:text-emerald-300 transition-colors"
-          >
-            <Compass className="w-5 h-5 text-emerald-400" />
-            <span>
-              Nusantara<span className="text-emerald-400">.explore</span>
-            </span>
-          </Link>
-          <Button
-            nativeButton={false}
-            render={<Link href="/" />}
-            variant="outline"
-            size="sm"
-            className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
-          >
-            <span className="hidden sm:inline">Kembali ke </span>Beranda
-          </Button>
-        </div>
-      </header>
+      <SiteHeader
+        right={
+          <div className="flex items-center gap-2">
+            <Button
+              nativeButton={false}
+              render={<Link href="/peta" />}
+              variant="outline"
+              size="sm"
+              className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
+            >
+              <MapPin className="w-4 h-4 mr-2 text-emerald-400" />
+              Peta
+            </Button>
+            <Button
+              nativeButton={false}
+              render={<Link href="/" />}
+              variant="outline"
+              size="sm"
+              className="border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
+            >
+              <span className="hidden sm:inline">Kembali ke </span>Beranda
+            </Button>
+          </div>
+        }
+      />
 
       <main className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 py-10 md:py-16 space-y-8 md:space-y-10">
         <div className="space-y-4 max-w-2xl">

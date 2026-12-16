@@ -3,16 +3,18 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { AnimatedCard } from "@/components/aceternity/AnimatedCard";
 import { categoryLabels, destinations, type Category } from "@/lib/destinations";
-import { MapPin } from "lucide-react";
+import { ExternalLink, MapPin } from "lucide-react";
 
 type Filter = Category | "semua";
 
@@ -90,6 +92,18 @@ export function CatalogList({ initialFilter = "semua" }: { initialFilter?: Filte
                       ))}
                   </div>
                 </CardContent>
+                <CardFooter>
+                  <Button
+                    nativeButton={false}
+                    render={<Link href={`/katalog/${item.slug}`} />}
+                    variant="ghost"
+                    size="sm"
+                    className="w-full justify-between text-emerald-400 hover:text-emerald-300 hover:bg-slate-800/60"
+                  >
+                    Lihat Detail Lokasi
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
+                </CardFooter>
               </Card>
             </AnimatedCard>
           );
