@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { PetaDestinasi } from "@/components/PetaDestinasi";
 
 export const metadata: Metadata = {
@@ -49,6 +50,8 @@ export default function PetaPage() {
 
         <PetaDestinasi />
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

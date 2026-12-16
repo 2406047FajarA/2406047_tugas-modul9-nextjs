@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { CatalogList } from "@/components/CatalogList";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -86,6 +87,8 @@ export default function KatalogPage({
           <CatalogFromSearchParams searchParams={searchParams} />
         </Suspense>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

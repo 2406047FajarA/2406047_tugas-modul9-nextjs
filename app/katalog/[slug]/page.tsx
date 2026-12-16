@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   categoryLabels,
   destinations,
@@ -170,6 +171,8 @@ export default async function DetailDestinasiPage({
           </Button>
         </div>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

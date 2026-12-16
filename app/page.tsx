@@ -12,6 +12,7 @@ import {
 import { Spotlight } from "@/components/aceternity/Spotlight";
 import { AnimatedCard } from "@/components/aceternity/AnimatedCard";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getDestination } from "@/lib/destinations";
 import { ExternalLink, MapPin } from "lucide-react";
 
@@ -139,6 +140,8 @@ export default function HomePage() {
           </div>
         </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
