@@ -6,7 +6,8 @@ export function SiteFooter() {
       <div className="max-w-5xl mx-auto px-5 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-400">
         <p className="text-center sm:text-left">
           Pembuat Web ini:{" "}
-          <span className="text-slate-100 font-semibold">Fajar Alamsyah</span>
+          <span className="text-slate-100 font-semibold">Fajar Alamsyah</span>{" "}
+          <span className="text-slate-300">(NIM 2406047)</span>{" "}
           <span className="block sm:inline text-slate-400">
             <span className="hidden sm:inline"> — </span>
             Institut Teknologi Garut
