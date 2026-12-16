@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -67,7 +68,7 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <main className="relative z-10 max-w-5xl mx-auto px-6 py-20 space-y-20">
+      <main className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 py-12 md:py-20 space-y-14 md:space-y-20">
         <section className="text-center max-w-2xl mx-auto space-y-6">
           <Badge
             variant="outline"
@@ -75,20 +76,26 @@ export default function HomePage() {
           >
             Katalog Wisata & Kuliner Lokal
           </Badge>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
             Jelajahi Pesona Alam & Cita Rasa Nusantara
           </h1>
           <p className="text-slate-400 text-base md:text-lg leading-relaxed">
             Temukan rekomendasi destinasi wisata alam tersembunyi dan kuliner
             autentik terbaik untuk rencana liburan akhir pekan Anda.
           </p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Button className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 pt-2">
+            <Button
+              nativeButton={false}
+              render={<Link href="/katalog" />}
+              className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold"
+            >
               Jelajahi Katalog
             </Button>
             <Button
+              nativeButton={false}
+              render={<Link href="/katalog?kategori=kuliner" />}
               variant="outline"
-              className="border-slate-700 bg-slate-900/50 text-slate-200 hover:bg-slate-800"
+              className="w-full sm:w-auto border-slate-700 bg-slate-900/50 text-slate-200 hover:bg-slate-800"
             >
               Rekomendasi Kuliner
             </Button>
@@ -97,21 +104,21 @@ export default function HomePage() {
 
         {/* Grid Destinasi Unggulan */}
         <section className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-100">
               Destinasi Populer
             </h2>
-            <span className="text-xs text-slate-400">
+            <span className="hidden sm:inline text-xs text-slate-400">
               Arahkan kursor ke kartu untuk melihat animasi
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
             {destinations.map((item, idx) => {
               const IconComponent = item.icon;
               return (
                 <AnimatedCard key={item.title} delay={idx * 0.1}>
-                  <Card className="bg-slate-900/70 border-slate-800 text-slate-100 h-full flex flex-col justify-between hover:border-emerald-500/50 transition-colors">
+                  <Card className="bg-slate-900/70 border-slate-800 text-slate-100 h-full flex flex-col justify-between transition-all duration-300 hover:border-emerald-500/50 hover:shadow-[0_14px_34px_-14px_rgba(16,185,129,0.4)]">
                     <CardHeader>
                       <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-3">
                         <IconComponent className="w-5 h-5 text-emerald-400" />
@@ -136,6 +143,8 @@ export default function HomePage() {
                     </CardContent>
                     <CardFooter>
                       <Button
+                        nativeButton={false}
+                        render={<Link href="/katalog" />}
                         variant="ghost"
                         size="sm"
                         className="w-full justify-between text-emerald-400 hover:text-emerald-300 hover:bg-slate-800/60"

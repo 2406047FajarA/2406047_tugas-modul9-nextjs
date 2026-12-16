@@ -15,7 +15,9 @@ export function AnimatedCard({
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay }}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
+      whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
+      whileTap={{ scale: 0.99, transition: { duration: 0.15 } }}
+      style={{ willChange: "transform" }}
       className="h-full"
     >
       {children}
